@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-phal-plugin-network-info"
+dynamic = ["version"]
+description = "PHAL plugin: report the device IP addresses and Wi-Fi network over the OVOS messagebus"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{name = "JarbasAi", email = "jarbasai@mailfence.com"}]
+requires-python = ">=3.9"
+dependencies = [
+    "ovos-plugin-manager>=2.1.0,<3.0.0",
+    "ovos-bus-client>=0.0.8,<3.0.0",
+    "ifaddr",
+]
+
+[project.urls]
+Homepage = "https://github.com/OpenVoiceOS/ovos-PHAL-plugin-network-info"
+Repository = "https://github.com/OpenVoiceOS/ovos-PHAL-plugin-network-info"
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov"]
+
+[project.entry-points."opm.phal"]
+ovos-phal-plugin-network-info = "ovos_phal_plugin_network_info:NetworkInfoPlugin"
+
+[tool.setuptools.dynamic]
+version = {attr = "ovos_phal_plugin_network_info.version.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ovos_phal_plugin_network_info*"]
